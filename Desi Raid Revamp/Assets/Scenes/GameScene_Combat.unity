@@ -4334,6 +4334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_AI_State_Manager
   enemy_stats_so: {fileID: 11400000, guid: e3a3481efe24392499c7cee1506fa540, type: 2}
+  navmesh_agent: {fileID: 8567463398457506973}
   player_object: {fileID: 5218248567357749750}
 --- !u!223 &9026237134357654592
 Canvas:

@@ -29,6 +29,14 @@ public class Enemy_AI_State_Manager : MonoBehaviour
         {
             Change_State(observe_state);
         }
+
+        if (navmesh_agent == null)
+        {
+            if (!TryGetComponent(out  navmesh_agent))
+            {
+                Debug.LogError($"[Enemy_AI_State_Mnager {gameObject.name}] Navmesh Agent component is null");
+            }
+        }
     }
 
     // Update is called once per frame

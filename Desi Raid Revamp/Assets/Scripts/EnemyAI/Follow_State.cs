@@ -37,6 +37,11 @@ public class Follow_State : IEnemy_AI_State
         {
             enemy_navmesh_agent.destination = ai_state_manager.player_object.transform.position;
         }
+
+        else
+        {
+            Debug.LogError($"[Follow_State] Enemy Navmesh Agent is null!");
+        }    
     }    
     #endregion
 }
