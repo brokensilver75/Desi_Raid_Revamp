@@ -23,7 +23,7 @@ public class Gun_Selector : MonoBehaviour
 
         if (gun_prefabs.Length != 0)
         {
-            for (int i = 0; i <= 1; i++)
+            for (int i = 0; i < gun_prefabs.Length; i++)
             {
                 Assign_Slots(gun_prefabs[i], (Equipment_Slots)i);
             }
