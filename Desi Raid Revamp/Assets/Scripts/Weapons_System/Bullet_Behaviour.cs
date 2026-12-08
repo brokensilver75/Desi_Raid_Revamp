@@ -83,23 +83,22 @@ public class Bullet_Behaviour : MonoBehaviour
 
         //TODO Apply damage to target (use bulletData.bullet_base_damage and other info)
         // If it's a unit, deal damage and destroy
-        if (other.TryGetComponent(out Player_Unit player_unit))
-        {
-            player_unit.Take_Damage(bullet_data.bullet_base_damage);
-        }
-
-        else if (other.TryGetComponent(out Enemy_Unit enemy_unit))
-        {
-            enemy_unit.Take_Damage(bullet_data.bullet_base_damage);
-        }
-
-        else if (other.TryGetComponent(out Training_Dummy_Unit training_dummy_unit))
-        {
-            training_dummy_unit.Take_Damage(bullet_data.bullet_base_damage);
-            training_dummy_unit.Show_Blood(other.ClosestPoint(transform.position), transform.forward);
-        }
+        Try_Damage_Unit(hit);
 
         // Standard bullet dies immediately on impact
         managed_pool.Release(this);
+    }
+
+    protected bool Try_Damage_Unit(RaycastHit hit)
+    {
+        if (!hit.collider.TryGetComponent(out Unit unit))
+        {
+            return false;
+        }
+
+        unit.Take_Damage(bullet_data.bullet_base_damage);
+        unit.Show_Blood(hit.point, transform.forward);
+
+        return true;
     }
 }

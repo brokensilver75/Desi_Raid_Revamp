@@ -2952,6 +2952,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2083515208 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4813177946799382261, guid: d8933a5d75640ce4bbca7fa393b12c1f, type: 3}
+  m_PrefabInstance: {fileID: 525604041}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 209e1738f1ba1814fab84543cfa05ef9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gun
 --- !u!1 &2108726904
 GameObject:
   m_ObjectHideFlags: 0
@@ -3632,17 +3643,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9080899423823316928}
   m_CullTransparentMesh: 1
---- !u!114 &4813177945965078158 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7936426286341331260, guid: 4f1eff2f987a2ff46b985ad2f915f326, type: 3}
-  m_PrefabInstance: {fileID: 7641184661539763424}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 209e1738f1ba1814fab84543cfa05ef9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gun
 --- !u!1001 &4979911406017222891
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3715,7 +3715,7 @@ PrefabInstance:
     - target: {fileID: 22750778959855054, guid: cc96991df82457b49ba338685e942049, type: 3}
       propertyPath: 'gun_prefabs.Array.data[0]'
       value: 
-      objectReference: {fileID: 4813177945965078158}
+      objectReference: {fileID: 2083515208}
     - target: {fileID: 22750778959855054, guid: cc96991df82457b49ba338685e942049, type: 3}
       propertyPath: 'gun_prefabs.Array.data[1]'
       value: 
