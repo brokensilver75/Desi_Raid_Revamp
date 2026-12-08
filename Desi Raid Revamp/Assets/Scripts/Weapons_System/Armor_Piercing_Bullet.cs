@@ -3,6 +3,7 @@ using UnityEngine;
 public class Armor_Piercing_Bullet : Bullet_Behaviour
 {
     private int current_penetrations = 0;
+    const float PIERCING_OFFSET = 0.05f;
 
     public override void OnEnable()
     {
@@ -10,8 +11,9 @@ public class Armor_Piercing_Bullet : Bullet_Behaviour
         current_penetrations = 0; // Reset our pierce count
     }
 
-    public override void HandleImpact(Collider other)
+    public override void Handle_Impact(RaycastHit hit)
     {
+        Collider other = hit.collider;
         Debug.Log($"Pierced through {other.name}!");
         current_penetrations++;
 
@@ -38,6 +40,10 @@ public class Armor_Piercing_Bullet : Bullet_Behaviour
         if (current_penetrations >= bullet_data.max_penetrations)
         {
             managed_pool.Release(this);
+            return;
         }
+
+        // Advance past the hit surface so the next raycast doesn't re-hit the same collider
+        transform.position = hit.point + (transform.forward * PIERCING_OFFSET);
     }
 }

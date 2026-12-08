@@ -3,6 +3,7 @@ using UnityEngine;
 public class Ricochet_Bullet : Bullet_Behaviour
 {
     private int current_bounces = 0;
+    const float BOUNCE_OFFSET = 0.01f;
 
     public override void OnEnable()
     {
@@ -10,8 +11,10 @@ public class Ricochet_Bullet : Bullet_Behaviour
         current_bounces = 0;
     }
 
-    public override void HandleImpact(Collider other)
+    public override void Handle_Impact(RaycastHit hit)
     {
+        Collider other = hit.collider;
+        Debug.Log($"Ricochet hit on {other.gameObject.name}");
         //TODO Spawn Impact VFX According to surface type (use bulletData.impact_infos)
 
         // If it's a unit, deal damage and destroy
@@ -20,7 +23,7 @@ public class Ricochet_Bullet : Bullet_Behaviour
             Debug.Log("Hit player, stopping bullet!");
 
             player_unit.Take_Damage(bullet_data.bullet_base_damage);
-            
+
             managed_pool.Release(this);
             return;
         }
@@ -44,8 +47,8 @@ public class Ricochet_Bullet : Bullet_Behaviour
             return;
         }
 
-            // If it's a wall, bounce!
-            current_bounces++;
+        // If it's a wall, bounce!
+        current_bounces++;
 
         if (current_bounces > bullet_data.max_bounces)
         {
@@ -54,10 +57,9 @@ public class Ricochet_Bullet : Bullet_Behaviour
         else
         {
             // Simple bounce math (requires a Raycast to find the wall's normal vector)
-            if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, 1f))
-            {
-                transform.forward = Vector3.Reflect(transform.forward, hit.normal);
-            }
+            transform.position = hit.point + (hit.normal * BOUNCE_OFFSET);
+            transform.forward = Vector3.Reflect(transform.forward, hit.normal);
+
 
             Debug.Log($"Bounced! {current_bounces}/{bullet_data.max_bounces}");
         }
