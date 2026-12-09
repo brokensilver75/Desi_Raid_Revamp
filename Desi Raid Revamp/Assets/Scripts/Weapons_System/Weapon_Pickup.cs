@@ -15,10 +15,13 @@ public class Weapon_Pickup : MonoBehaviour
         {
             if (other.TryGetComponent(out Gun_Selector gun_Selector))
             {
-                if (gun_prefab.TryGetComponent(out Gun gun_Component))
+                if (gun_prefab != null && gun_prefab.TryGetComponent(out Gun _))
                 {
-                    gun_prefab.transform.SetParent(gun_Selector.transform);
-                    gun_Selector.Assign_Slots(gun_Component, Equipment_Slots.SECONDARY_SLOT);
+                    GameObject spawned_gun = Instantiate(gun_prefab, gun_Selector.transform);
+                    spawned_gun.SetActive(false);
+
+                    Gun gun_component = spawned_gun.GetComponent<Gun>();
+                    gun_Selector.Assign_Slots(gun_component, Equipment_Slots.SECONDARY_SLOT);
                     gameObject.SetActive(false);
                 }
             } 
