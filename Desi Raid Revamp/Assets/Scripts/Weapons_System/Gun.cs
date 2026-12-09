@@ -77,14 +77,7 @@ public class Gun : MonoBehaviour
         current_ammo += ammo_amt;
         current_ammo = Mathf.Clamp(current_ammo, 0, total_ammo);
         Debug.Log($"[Gun] {ammo_amt} ammo Added to {gun_SO.gun_name}");
-    }
-
-    public void Add_Ammo(int ammo_amt)
-    {
-        current_ammo += ammo_amt;
-
-        current_ammo = Mathf.Clamp(current_ammo, 0, total_ammo);
-    }
+    }    
 
     public string Get_Gun_Name()
     {

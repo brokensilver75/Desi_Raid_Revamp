@@ -28,8 +28,6 @@ public class Observe_State : IEnemy_AI_State
 
     public void Update_State()
     {
-        Debug.Log("[Observe_State] Updating Observe State");
-
         if (ai_state_manager == null)
         {
             Debug.Log($"[Observe_State] AI State Manager is null");
