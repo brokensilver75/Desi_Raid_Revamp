@@ -23,7 +23,7 @@ public class Gun_Selector : MonoBehaviour
 
         if (gun_prefabs.Length != 0)
         {
-            for (int i = 0; i <= 1; i++)
+            for (int i = 0; i < gun_prefabs.Length; i++)
             {
                 Assign_Slots(gun_prefabs[i], (Equipment_Slots)i);
             }
@@ -47,17 +47,11 @@ public class Gun_Selector : MonoBehaviour
 
                 if (equipped_guns.Count > slot_index)
                 {
-
-                    if (equipped_guns[slot_index] != null)
-                    {
-                        Debug.Log("Secondary slot FILLED.");
-                    }
-
-                    else
+                    if (equipped_guns[slot_index] == null)
                     {
                         equipped_guns.Add(gun);
                         //equipped_guns[slot_index] = gun;
-                    } 
+                    }
                 }
 
                 else

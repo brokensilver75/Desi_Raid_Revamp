@@ -7,11 +7,11 @@ public class Player_Unit : Unit
     {
         base.Take_Damage(damage);
 
-        Debug.Log($"[Player_Unit] Player unit took {damage} damage. Current health: {current_health}");
+        //Debug.Log($"[Player_Unit] Player unit took {damage} damage. Current health: {current_health}");
     }
 
     public override void Die ()
     {
-        Debug.Log($"[Player_Unit] Player unit has died. Game Over!");
+        //Debug.Log($"[Player_Unit] Player unit has died. Game Over!");
     }
 }

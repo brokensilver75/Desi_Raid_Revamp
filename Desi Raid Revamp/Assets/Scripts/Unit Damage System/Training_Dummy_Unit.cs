@@ -15,7 +15,7 @@ public class Training_Dummy_Unit : Unit
     public override void Take_Damage(float damage_amount)
     {
         // For training dummy, we can just log the damage taken
-        Debug.Log($"Training Dummy took {damage_amount} damage.");
+        //Debug.Log($"Training Dummy took {damage_amount} damage.");
         damage_taken += (int)damage_amount;
 
         if (damage_text != null)
@@ -32,11 +32,11 @@ public class Training_Dummy_Unit : Unit
         {
             if (TryGetComponent(out unit_collider))
             {
-                Debug.Log("[Training Dummy] CapsuleCollider component found and assigned.");
+                //Debug.Log("[Training Dummy] CapsuleCollider component found and assigned.");
             }
             else
             {
-                Debug.LogWarning("[Training Dummy] CapsuleCollider component not found on the GameObject.");
+                //Debug.LogWarning("[Training Dummy] CapsuleCollider component not found on the GameObject.");
             }
         }
 
