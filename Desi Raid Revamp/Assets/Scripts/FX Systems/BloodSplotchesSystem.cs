@@ -18,7 +18,7 @@ public class BloodSplotchesSystem : MonoBehaviour
         decal_pool = new ObjectPool<GameObject>(
             createFunc: Create_Decal,
             actionOnGet: decal => decal.SetActive(true),
-            actionOnRelease: /*decal => */(decal) => { decal.SetActive(false); Debug.Log("Releasing pooled Decal"); },
+            actionOnRelease: decal => decal.SetActive(false),
             actionOnDestroy: decal => Destroy(decal),
             collectionCheck: false,
             defaultCapacity: 30,

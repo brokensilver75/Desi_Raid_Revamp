@@ -8,20 +8,17 @@ public class Follow_State : IEnemy_AI_State
     #region IEnemy_AI_State Implementation
     public void Enter_State(Enemy_AI_State_Manager enemy_AI_State_Manager)
     {
-        Debug.Log("Entering Follow State");
         ai_state_manager = enemy_AI_State_Manager;
     }
 
     public void Exit_State()
     {
-        Debug.Log("Exiting Follow State");
     }
 
     public void Update_State()
     {   
         if (ai_state_manager == null)
         {
-            Debug.Log($"[Observe_State] AI State Manager is null");
             return;
         }
         

@@ -65,18 +65,12 @@ public class Gun : MonoBehaviour
             Bullet_Behaviour fired_bullet = bullet_pool.Get();
             fired_bullet.ignore_layer_mask = bullet_ignore_layer_mask;
         }
-
-        else
-        {
-            Debug.Log("[Gun] Not enough ammo");
-        }
     }
 
     public void Refill(int ammo_amt)
     {
         current_ammo += ammo_amt;
         current_ammo = Mathf.Clamp(current_ammo, 0, total_ammo);
-        Debug.Log($"[Gun] {ammo_amt} ammo Added to {gun_SO.gun_name}");
     }    
 
     public string Get_Gun_Name()

@@ -14,7 +14,6 @@ public class Ricochet_Bullet : Bullet_Behaviour
     public override void Handle_Impact(RaycastHit hit)
     {
         Collider other = hit.collider;
-        Debug.Log($"Ricochet hit on {other.gameObject.name}");
         //TODO Spawn Impact VFX According to surface type (use bulletData.impact_infos)
 
         // If it's a unit, deal damage and destroy
@@ -37,9 +36,6 @@ public class Ricochet_Bullet : Bullet_Behaviour
             // Simple bounce math (requires a Raycast to find the wall's normal vector)
             transform.position = hit.point + (hit.normal * BOUNCE_OFFSET);
             transform.forward = Vector3.Reflect(transform.forward, hit.normal);
-
-
-            Debug.Log($"Bounced! {current_bounces}/{bullet_data.max_bounces}");
         }
     }
 }

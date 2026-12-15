@@ -48,8 +48,6 @@ public class Bullet_Behaviour : MonoBehaviour
     // The 'virtual' keyword lets us override this in other scripts!
     public virtual void Handle_Impact(Collider other)
     {
-        Debug.Log($"Standard hit on {other.name} for {bullet_data.bullet_base_damage} damage!");
-
         //TODO Spawn Impact VFX According to surface type (use bulletData.impact_infos)
 
         //TODO Apply damage to target (use bulletData.bullet_base_damage and other info)
@@ -76,7 +74,6 @@ public class Bullet_Behaviour : MonoBehaviour
 
     public virtual void Handle_Impact(RaycastHit hit)
     {
-        Debug.Log($"Standard hit on {hit.collider.gameObject.name}");
         Collider other = hit.collider;
 
         //TODO Spawn Impact VFX According to surface type (use bulletData.impact_infos)

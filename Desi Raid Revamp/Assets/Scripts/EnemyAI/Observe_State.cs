@@ -17,13 +17,11 @@ public class Observe_State : IEnemy_AI_State
     #region IEnemy_State_Implementation
     public void Enter_State(Enemy_AI_State_Manager enemy_AI_State_Manager)
     {
-        Debug.Log("Entered Observe State");
         ai_state_manager = enemy_AI_State_Manager;
     }
 
     public void Exit_State()
     {
-        Debug.Log("Exited Observe State");
     }
 
     public void Update_State()

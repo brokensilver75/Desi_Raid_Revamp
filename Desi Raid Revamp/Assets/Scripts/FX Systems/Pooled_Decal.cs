@@ -34,7 +34,6 @@ public class Pooled_Decal : MonoBehaviour
     private IEnumerator ReleaseAfterDelay()
     {
         yield return new WaitForSeconds(decal_lifetime);
-        Debug.Log($"Releasing from pool.");
         pool?.Release(gameObject);
     }
 }
