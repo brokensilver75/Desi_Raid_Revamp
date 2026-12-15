@@ -2,16 +2,6 @@ using UnityEngine;
 
 public class Observe_State : IEnemy_AI_State
 {
-    /* Enemy_AI_Stats_SO ai_stats;
-    GameObject player_object, enemy_object;
-
-    public void Set_Target_Parameters(Enemy_AI_Stats_SO ai_stats, GameObject target_object, GameObject self_object)
-    {
-        this.ai_stats = ai_stats;
-        this.player_object = target_object;
-        this.enemy_object = self_object;
-    } */
-
     Enemy_AI_State_Manager ai_state_manager;
 
     #region IEnemy_State_Implementation
