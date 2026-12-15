@@ -14,7 +14,7 @@ public class Armor_Piercing_Bullet : Bullet_Behaviour
     public override void Handle_Impact(RaycastHit hit)
     {
         Collider other = hit.collider;
-        Debug.Log($"Pierced through {other.name}!");
+        //Debug.Log($"Pierced through {other.name}!");
         current_penetrations++;
 
         //TODO Spawn Impact VFX According to surface type (use bulletData.impact_infos)

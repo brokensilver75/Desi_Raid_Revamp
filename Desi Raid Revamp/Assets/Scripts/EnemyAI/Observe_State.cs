@@ -30,7 +30,6 @@ public class Observe_State : IEnemy_AI_State
     {
         if (ai_state_manager == null)
         {
-            Debug.Log($"[Observe_State] AI State Manager is null");
             return;
         }
         
@@ -38,11 +37,9 @@ public class Observe_State : IEnemy_AI_State
 
         if (distance_to_target > ai_state_manager.enemy_stats_so.vision_radius)
         {
-            Debug.Log($"[Observe_State] Player out of sensory range!");
             return;
         }
 
-        Debug.Log($"[Observe_State] Player within sensory range!");
         ai_state_manager.Change_State(ai_state_manager.follow_state);
     } 
     #endregion
