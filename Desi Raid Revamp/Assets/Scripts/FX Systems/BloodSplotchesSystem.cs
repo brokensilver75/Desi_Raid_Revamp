@@ -29,7 +29,7 @@ public class BloodSplotchesSystem : MonoBehaviour
     {
         //Debug.Log($"Creating Decal Pool");
         GameObject blood_decal = Instantiate(BloodDecal);
-        //blood_decal.SetActive(false);
+        blood_decal.SetActive(false);
 
         if (blood_decal.TryGetComponent(out Pooled_Decal pooled_decal))
         {
