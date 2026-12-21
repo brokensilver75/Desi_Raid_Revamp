@@ -11,7 +11,6 @@ public class Player_Controller_Combat : MonoBehaviour
     float last_scroll_time = 0f; // Timestamp of the last scroll input
 
     [Header("Player Components")]
-    [SerializeField] private Player_Animation_Controller player_animation_controller;
     [SerializeField] private Gun_Selector player_gun_selector;
     [Space(20)]
 
