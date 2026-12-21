@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -9,25 +10,27 @@ public class Enemy_AI_State_Manager : MonoBehaviour
     [SerializeField] public GameObject player_object;
     [Space(20)]
 
-    IEnemy_AI_State current_state;
 
     [Header ("AI States")]
-    [SerializeField] public Follow_State follow_state;
-    [SerializeField] public Observe_State observe_state;
+    public Dictionary<Enemy_AI_State_ID, IEnemy_AI_State> enemy_states;
+    IEnemy_AI_State current_state;
+    Enemy_AI_State_ID current_state_id;
+    
 
     void Awake()
     {
-        observe_state = new Observe_State();
-        follow_state = new Follow_State();
+        enemy_states = new Dictionary<Enemy_AI_State_ID, IEnemy_AI_State>
+        {
+            { Enemy_AI_State_ID.OBSERVE, new Observe_State() },
+            { Enemy_AI_State_ID.FOLLOW, new Follow_State() },
+            { Enemy_AI_State_ID.ATTACK, new Attack_State() }
+        };
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        if (observe_state != null)
-        {
-            Change_State(observe_state);
-        }
+        Change_State(Enemy_AI_State_ID.OBSERVE);
     }
 
     // Update is called once per frame
@@ -39,16 +42,49 @@ public class Enemy_AI_State_Manager : MonoBehaviour
         }
     }
 
-    public void Change_State(IEnemy_AI_State new_state)
+    public void Change_State(Enemy_AI_State_ID next_state_id)
     {
+        if (!enemy_states.TryGetValue(next_state_id, out IEnemy_AI_State next_state))
+        {
+            return;
+        }
+
+        if (current_state == next_state)
+        {
+            return;
+        }
+
         if (current_state != null)
         {
             current_state.Exit_State();
         }
 
-        current_state = new_state;
-        
+        current_state = next_state;
+        current_state_id = next_state_id;
         current_state.Enter_State(this);
+    }
+
+    public void Handle_State_Transitions()
+    {
+        float distance_to_target = Vector3.Distance(transform.position, player_object.transform.position);
+
+        switch (current_state_id)
+        {
+            case Enemy_AI_State_ID.OBSERVE:
+                if (distance_to_target < enemy_stats_so.vision_radius)
+                {
+                    Change_State(Enemy_AI_State_ID.FOLLOW);
+                }
+                break;
+            case Enemy_AI_State_ID.FOLLOW:
+
+                break;
+            case Enemy_AI_State_ID.ATTACK:
+                break;
+            default:
+                break;
+        }
+
     }
     
 }
