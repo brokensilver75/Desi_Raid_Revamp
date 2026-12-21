@@ -36,6 +36,7 @@ public class Enemy_AI_State_Manager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        Handle_State_Transitions();
         if (current_state != null)
         {
             current_state.Update_State();
@@ -66,6 +67,19 @@ public class Enemy_AI_State_Manager : MonoBehaviour
 
     public void Handle_State_Transitions()
     {
+        #region Null Guards
+        if (player_object == null)
+        {
+            Debug.LogError($"[Enemy_AI_State_Manager] Player Object is null");
+            return;
+        }
+
+        if (enemy_stats_so == null)
+        {
+            Debug.LogError($"[Enemy_AI_State_Manager] Enemy Stats Scriptable Object is null");
+            return;
+        }
+        #endregion
         float distance_to_target = Vector3.Distance(transform.position, player_object.transform.position);
 
         switch (current_state_id)
