@@ -4,18 +4,24 @@ using UnityEngine.AI;
 
 public class Enemy_AI_State_Manager : MonoBehaviour
 {
-    [Header ("Data and Stats")]
+    [Header("Data and Stats")]
     [SerializeField] public Enemy_AI_Stats_SO enemy_stats_so;
     [SerializeField] public NavMeshAgent navmesh_agent;
     [SerializeField] public GameObject player_object;
     [Space(20)]
 
 
-    [Header ("AI States")]
+    [Header("AI States")]
     public Dictionary<Enemy_AI_State_ID, IEnemy_AI_State> enemy_states;
     IEnemy_AI_State current_state;
     Enemy_AI_State_ID current_state_id;
-    
+    [Space(20)]
+
+    [Header("Enemy Gun")]
+    public Gun enemy_gun;
+
+    public LayerMask self_layer_mask;
+
 
     void Awake()
     {
@@ -25,6 +31,11 @@ public class Enemy_AI_State_Manager : MonoBehaviour
             { Enemy_AI_State_ID.FOLLOW, new Follow_State() },
             { Enemy_AI_State_ID.ATTACK, new Attack_State() }
         };
+
+        if (!TryGetComponent(out navmesh_agent))
+        {
+            Debug.LogError($"[Enemy_AI_State_Manager] Enemy Unit Missing Navmesh Agent.");
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -91,14 +102,25 @@ public class Enemy_AI_State_Manager : MonoBehaviour
                 }
                 break;
             case Enemy_AI_State_ID.FOLLOW:
+                if (enemy_gun != null)
+                {
+                    if (distance_to_target <= enemy_gun.Get_Gun_Config().effective_range)
+                    {
+                        Change_State(Enemy_AI_State_ID.ATTACK);
+                    }
+                }
 
                 break;
             case Enemy_AI_State_ID.ATTACK:
+                if (distance_to_target > enemy_gun.Get_Gun_Config().effective_range)
+                {
+                    Change_State(Enemy_AI_State_ID.FOLLOW);
+                }
                 break;
             default:
                 break;
         }
 
     }
-    
+
 }

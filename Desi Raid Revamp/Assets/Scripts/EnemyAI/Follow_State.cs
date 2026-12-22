@@ -9,6 +9,7 @@ public class Follow_State : IEnemy_AI_State
     public void Enter_State(Enemy_AI_State_Manager enemy_AI_State_Manager)
     {
         ai_state_manager = enemy_AI_State_Manager;
+        ai_state_manager.navmesh_agent.isStopped = false;
     }
 
     public void Exit_State()
