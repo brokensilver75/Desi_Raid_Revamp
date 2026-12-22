@@ -11,6 +11,8 @@ public class Gun_SO : ScriptableObject
     public float burst_rate;
     public int burst_amt;
 
+    public float effective_range;
+
     public Vector3 equip_position;
 
     public Bullet_SO bullet_ammo_type;

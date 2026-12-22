@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: Default_Enemy_AI_Stats_SO
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_AI_Stats_SO
   vision_radius: 5
+  move_speed: 5
+  shoot_delay: 2

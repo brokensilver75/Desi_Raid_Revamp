@@ -9,6 +9,7 @@ public class Follow_State : IEnemy_AI_State
     public void Enter_State(Enemy_AI_State_Manager enemy_AI_State_Manager)
     {
         ai_state_manager = enemy_AI_State_Manager;
+        ai_state_manager.navmesh_agent.isStopped = false;
     }
 
     public void Exit_State()
@@ -28,7 +29,12 @@ public class Follow_State : IEnemy_AI_State
         
         Vector3 direction = (ai_state_manager.player_object.transform.position - enemy_transform.position).normalized;
         
-        enemy_transform.forward = new Vector3(direction.x, 0, direction.z);
+        Vector3 look_direction = new Vector3(direction.x, 0, direction.z);
+
+        if (look_direction != Vector3.zero)
+        {
+            enemy_transform.forward = look_direction;
+        }
 
         
         if (enemy_navmesh_agent != null)
