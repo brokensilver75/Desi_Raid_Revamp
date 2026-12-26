@@ -8,6 +8,8 @@ public class Game_Manager : MonoBehaviour
 
     [SerializeField] GameState level_game_state;
 
+    
+
     public static bool game_manager_initialized => is_initialized;
 
     void Start()
@@ -21,6 +23,11 @@ public class Game_Manager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        Player_Unit.on_player_died += () => 
+        {
+            GameStateManager.ChangeGameState(GameState.GAME_OVER);
+        };
 
         GameStateManager.ChangeGameState(level_game_state);
 
