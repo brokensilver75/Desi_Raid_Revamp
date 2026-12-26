@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
@@ -29,12 +30,23 @@ public class Enemy_AI_State_Manager : MonoBehaviour
         {
             { Enemy_AI_State_ID.OBSERVE, new Observe_State() },
             { Enemy_AI_State_ID.FOLLOW, new Follow_State() },
-            { Enemy_AI_State_ID.ATTACK, new Attack_State() }
+            { Enemy_AI_State_ID.ATTACK, new Attack_State() },
+            { Enemy_AI_State_ID.OVER, new Empty_State() }
         };
 
         if (!TryGetComponent(out navmesh_agent))
         {
             Debug.LogError($"[Enemy_AI_State_Manager] Enemy Unit Missing Navmesh Agent.");
+        }
+
+        GameStateManager.On_Game_State_Changed += On_Game_Over;
+    }
+
+    private void On_Game_Over(GameState state)
+    {
+        if (state == GameState.GAME_OVER)
+        {
+            Change_State(Enemy_AI_State_ID.OVER);
         }
     }
 
@@ -52,6 +64,11 @@ public class Enemy_AI_State_Manager : MonoBehaviour
         {
             current_state.Update_State();
         }
+    }
+
+    private void OnDestroy()
+    {
+        GameStateManager.On_Game_State_Changed -= On_Game_Over;
     }
 
     public void Change_State(Enemy_AI_State_ID next_state_id)
@@ -116,6 +133,8 @@ public class Enemy_AI_State_Manager : MonoBehaviour
                 {
                     Change_State(Enemy_AI_State_ID.FOLLOW);
                 }
+                break;
+            case Enemy_AI_State_ID.OVER:
                 break;
             default:
                 break;

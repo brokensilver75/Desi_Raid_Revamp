@@ -42,7 +42,7 @@ public class Player_Controller_Combat : MonoBehaviour
     {
         yield return new WaitUntil(() => Game_Manager.game_manager_initialized);
 
-        // GameStateManager.On_Game_State_Changed += Handle_Game_State_Change;
+        GameStateManager.On_Game_State_Changed += Handle_Game_State_Change;
 
         if (TryGetComponent(out player_character_controller))
         {
@@ -65,7 +65,17 @@ public class Player_Controller_Combat : MonoBehaviour
         aim_delegate?.Invoke(); //Invoke the delegate to aim the player if it's not null
         shoot_delegate?.Invoke(); //Invoke the delegate to shoot the player's gun if it's not null
     }
-    
+
+    private void OnDisable()
+    {
+        GameStateManager.On_Game_State_Changed -= Handle_Game_State_Change;
+    }
+
+    private void OnDestroy()
+    {
+        GameStateManager.On_Game_State_Changed -= Handle_Game_State_Change;
+    }
+
     #endregion
 
     private void Handle_Game_State_Change(GameState state)
@@ -86,7 +96,7 @@ public class Player_Controller_Combat : MonoBehaviour
                 break; */
 
             default:
-                move_delegate = MovePlayer_Default; //Diable player movement outside gameplay
+                move_delegate = null; //Diable player movement outside gameplay
                 move_direction = Vector2.zero; // Reset move direction when not outside gameplay
                 aim_delegate = null; //Disable player aiming outside gameplay
                 shoot_delegate = null; //Disable player shooting outside gameplay
@@ -166,6 +176,9 @@ public class Player_Controller_Combat : MonoBehaviour
 
     public void On_Scroll(InputAction.CallbackContext callback_context)
     {
+        if (GameStateManager.GetCurrentGameState() != GameState.LEVEL_PLAY)
+            return;
+
         // Ignore scroll input if it's within the cooldown period
         if (Time.time - last_scroll_time < SCROLL_COOLDOWN)
             return;
@@ -195,6 +208,9 @@ public class Player_Controller_Combat : MonoBehaviour
 
     public void On_Shoot(InputAction.CallbackContext callback_context)
     {
+        if (GameStateManager.GetCurrentGameState() != GameState.LEVEL_PLAY) 
+            return;
+
         if (callback_context.started)
         {
             switch (equipped_gun.Get_Fire_Mode())
