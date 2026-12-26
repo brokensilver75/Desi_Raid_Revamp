@@ -176,6 +176,9 @@ public class Player_Controller_Combat : MonoBehaviour
 
     public void On_Scroll(InputAction.CallbackContext callback_context)
     {
+        if (GameStateManager.GetCurrentGameState() != GameState.LEVEL_PLAY)
+            return;
+
         // Ignore scroll input if it's within the cooldown period
         if (Time.time - last_scroll_time < SCROLL_COOLDOWN)
             return;

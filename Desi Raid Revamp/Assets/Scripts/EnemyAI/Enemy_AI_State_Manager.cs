@@ -66,11 +66,6 @@ public class Enemy_AI_State_Manager : MonoBehaviour
         }
     }
 
-    private void OnDisable()
-    {
-        GameStateManager.On_Game_State_Changed -= On_Game_Over;
-    }
-
     private void OnDestroy()
     {
         GameStateManager.On_Game_State_Changed -= On_Game_Over;

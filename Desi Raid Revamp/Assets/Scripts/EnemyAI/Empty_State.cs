@@ -18,5 +18,5 @@ public class Empty_State : IEnemy_AI_State
     {
         return;
     }
-    #endregion   throw new System.NotImplementedException();
+    #endregion
 }
