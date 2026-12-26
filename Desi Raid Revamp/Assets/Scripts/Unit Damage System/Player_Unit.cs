@@ -13,5 +13,6 @@ public class Player_Unit : Unit
     public override void Die ()
     {
         //Debug.Log($"[Player_Unit] Player unit has died. Game Over!");
+        GameStateManager.ChangeGameState(GameState.GAME_OVER);
     }
 }
