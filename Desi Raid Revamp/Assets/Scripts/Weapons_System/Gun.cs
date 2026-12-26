@@ -7,13 +7,6 @@ public class Gun : MonoBehaviour
     private const int MAX_BULLET_POOL_SIZE = 100;
     private const int DEFAULT_BULLET_POOL_SIZE = 30;
 
-    [Header("IK & Animation Settings")]
-    [SerializeField] private Transform left_hand_grip;
-    [SerializeField] private Transform right_hand_grip;
-    [Tooltip("0 = Katta, 1 = AssaultRifle, 2 = Shotty")]
-    [SerializeField] private int animator_gun_type;
-    [Space(20)]    
-
     [SerializeField] private VisualEffect muzzle_flash_vfx;
 
     [SerializeField] private Gun_SO gun_SO;
@@ -29,10 +22,6 @@ public class Gun : MonoBehaviour
     float last_burst_time;
 
     IObjectPool<Bullet_Behaviour> bullet_pool;
-
-    public Transform Get_Left_Grip() => left_hand_grip;
-    public Transform Get_Right_Grip() => right_hand_grip;
-    public int Get_Animator_Gun_Type() => animator_gun_type;
 
     void Start()
     {
@@ -55,7 +44,10 @@ public class Gun : MonoBehaviour
     {
         if (current_ammo > 0)
         {
-            current_ammo--;
+            if (!CompareTag("Enemy"))
+            {
+                current_ammo--;
+            }
 
             if (muzzle_flash_vfx != null)
             {
@@ -65,26 +57,13 @@ public class Gun : MonoBehaviour
             Bullet_Behaviour fired_bullet = bullet_pool.Get();
             fired_bullet.ignore_layer_mask = bullet_ignore_layer_mask;
         }
-
-        else
-        {
-            Debug.Log("[Gun] Not enough ammo");
-        }
     }
 
     public void Refill(int ammo_amt)
     {
         current_ammo += ammo_amt;
         current_ammo = Mathf.Clamp(current_ammo, 0, total_ammo);
-        Debug.Log($"[Gun] {ammo_amt} ammo Added to {gun_SO.gun_name}");
-    }
-
-    public void Add_Ammo(int ammo_amt)
-    {
-        current_ammo += ammo_amt;
-
-        current_ammo = Mathf.Clamp(current_ammo, 0, total_ammo);
-    }
+    }    
 
     public string Get_Gun_Name()
     {

@@ -23,7 +23,7 @@ public class Bullet_Impact_Manager : MonoBehaviour
         // and orient it based on the normal of the surface hit.
         // Example:
         // Instantiate(impactEffectPrefab, position, Quaternion.LookRotation(normal));
-        Debug.Log($"Bullet impacted at {position} on object {hit_object.name}");
+        //Debug.Log($"Bullet impacted at {position} on object {hit_object.name}");
     }
 
 }
