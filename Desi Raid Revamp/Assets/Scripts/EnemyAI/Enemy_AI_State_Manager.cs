@@ -106,6 +106,7 @@ public class Enemy_AI_State_Manager : MonoBehaviour
                 {
                     if (distance_to_target <= enemy_gun.Get_Gun_Config().effective_range)
                     {
+                        navmesh_agent.isStopped = true;
                         Change_State(Enemy_AI_State_ID.ATTACK);
                     }
                 }
