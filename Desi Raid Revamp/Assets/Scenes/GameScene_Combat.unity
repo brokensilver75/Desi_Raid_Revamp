@@ -1558,6 +1558,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Katta_Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 2813763400907394900, guid: f4210135f93bc104a8c2b3e546655535, type: 3}
+      propertyPath: m_TagString
+      value: Enemy
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

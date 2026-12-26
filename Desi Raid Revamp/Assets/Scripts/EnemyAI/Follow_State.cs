@@ -10,6 +10,7 @@ public class Follow_State : IEnemy_AI_State
     {
         ai_state_manager = enemy_AI_State_Manager;
         ai_state_manager.navmesh_agent.isStopped = false;
+        ai_state_manager.navmesh_agent.speed = ai_state_manager.enemy_stats_so.move_speed;
     }
 
     public void Exit_State()

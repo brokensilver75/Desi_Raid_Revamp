@@ -44,7 +44,10 @@ public class Gun : MonoBehaviour
     {
         if (current_ammo > 0)
         {
-            current_ammo--;
+            if (!CompareTag("Enemy"))
+            {
+                current_ammo--;
+            }
 
             if (muzzle_flash_vfx != null)
             {
