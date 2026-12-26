@@ -24,11 +24,6 @@ public class Game_Manager : MonoBehaviour
             Destroy(gameObject);
         }
 
-        Player_Unit.on_player_died += () => 
-        {
-            GameStateManager.ChangeGameState(GameState.GAME_OVER);
-        };
-
         GameStateManager.ChangeGameState(level_game_state);
 
         is_initialized = true;
