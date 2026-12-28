@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4090924216183270531}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Bullet burst
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -41,7 +41,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8563562381434433035}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Barrel Transform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -73,7 +73,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1200584377971009888}
   - component: {fileID: 7936426286341331260}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Katta_AP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -110,9 +110,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209e1738f1ba1814fab84543cfa05ef9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
-  left_hand_grip: {fileID: 0}
-  right_hand_grip: {fileID: 0}
-  animator_gun_type: 0
   muzzle_flash_vfx: {fileID: 3061234395528444478}
   gun_SO: {fileID: 11400000, guid: 611af8e989af5624587dbdde0ac85ec6, type: 2}
   gun_barrel_transform: {fileID: 8563562381434433035}
@@ -128,7 +125,7 @@ GameObject:
   - component: {fileID: 2133949291326967397}
   - component: {fileID: 1525364205961884331}
   - component: {fileID: 1612878838000710350}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Katta
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -218,7 +215,7 @@ GameObject:
   - component: {fileID: 4789330581865325491}
   - component: {fileID: 3061234395528444478}
   - component: {fileID: 6185096295951627197}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Simple Burst
   m_TagString: Untagged
   m_Icon: {fileID: 0}

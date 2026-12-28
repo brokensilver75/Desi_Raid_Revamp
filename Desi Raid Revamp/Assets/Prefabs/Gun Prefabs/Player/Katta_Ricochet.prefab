@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 465145282543516328}
   - component: {fileID: 4813177946799382261}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Katta_Ricochet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,9 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 209e1738f1ba1814fab84543cfa05ef9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gun
-  left_hand_grip: {fileID: 0}
-  right_hand_grip: {fileID: 0}
-  animator_gun_type: 0
   muzzle_flash_vfx: {fileID: 7703919683069380717}
   gun_SO: {fileID: 11400000, guid: 631110e66b0236842bdc55eed5ee35a0, type: 2}
   gun_barrel_transform: {fileID: 4372530018836010082}
@@ -63,7 +60,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4372530018836010082}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Barrel Transform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -141,6 +138,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Katta
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 041997b8fd0b3fd4e8c9ea75affdca91, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -214,6 +215,14 @@ PrefabInstance:
     - target: {fileID: 5825404359633733016, guid: 6c1569b2b986ad54992cb46615229bca, type: 3}
       propertyPath: m_Name
       value: Bullet burst
+      objectReference: {fileID: 0}
+    - target: {fileID: 5825404359633733016, guid: 6c1569b2b986ad54992cb46615229bca, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 7904876842210090096, guid: 6c1569b2b986ad54992cb46615229bca, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

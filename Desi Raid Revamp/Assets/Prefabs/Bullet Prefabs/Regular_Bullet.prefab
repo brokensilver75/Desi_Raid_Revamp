@@ -48,6 +48,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet_Behaviour
   bullet_data: {fileID: 11400000, guid: 7e1ec1f6f5d4ed445804b39576d13185, type: 2}
   current_life_time: 3
+  ignore_layer_mask:
+    serializedVersion: 2
+    m_Bits: 512
+  damage_layer_mask:
+    serializedVersion: 2
+    m_Bits: 0
 --- !u!135 &8364329652468262674
 SphereCollider:
   m_ObjectHideFlags: 0

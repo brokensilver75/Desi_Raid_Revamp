@@ -232,7 +232,7 @@ MonoBehaviour:
   current_life_time: 3
   ignore_layer_mask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 512
   damage_layer_mask:
     serializedVersion: 2
     m_Bits: 0
