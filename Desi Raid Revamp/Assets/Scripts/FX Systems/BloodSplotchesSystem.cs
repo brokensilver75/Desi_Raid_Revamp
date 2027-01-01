@@ -46,6 +46,7 @@ public class BloodSplotchesSystem : MonoBehaviour
         for (int i = 0; i < eventNumber; i++)
         {
             ParticleCollisionEvent collision = collisionEvent[i];
+            
             if (other.CompareTag("Untagged"))
             {
                 spawnPos = new Vector3(collision.intersection.x, GroundBloodOffsetY, collision.intersection.z);
