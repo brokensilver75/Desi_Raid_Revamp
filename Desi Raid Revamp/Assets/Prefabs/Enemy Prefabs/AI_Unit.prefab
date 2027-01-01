@@ -165,8 +165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4cea70bf10e41bb47ba6567950a13c25, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy_Unit
-  current_health: 200
-  max_health: 200
+  current_health: 100
+  max_health: 100
   health_text: {fileID: 4754148496324210258}
   blood_effect: {fileID: 8360541546627054523}
   blood_splotches_system: {fileID: 9208749072077657757}
@@ -642,6 +642,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3802222143798943927}
     m_Modifications:
+    - target: {fileID: 276288643251270509, guid: f1d4d8fb805bf904f91ca8a50ad0e45f, type: 3}
+      propertyPath: InitialModule.startSpeed.minScalar
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 1679659781379206454, guid: f1d4d8fb805bf904f91ca8a50ad0e45f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

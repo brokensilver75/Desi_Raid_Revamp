@@ -2268,6 +2268,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 8345070699079395523, guid: 09aade0ecefd01e4b8f7661acf64f5c2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8345070699118464328, guid: 09aade0ecefd01e4b8f7661acf64f5c2, type: 3}
       propertyPath: m_Layer
       value: 8
@@ -2665,6 +2669,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 755845885683897140, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
+      propertyPath: max_health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 755845885683897140, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
+      propertyPath: current_health
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 1685001999311133967, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
       propertyPath: player_object
       value: 
@@ -3635,6 +3647,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 755845885683897140, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
+      propertyPath: max_health
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 755845885683897140, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
+      propertyPath: current_health
+      value: 100
+      objectReference: {fileID: 0}
     - target: {fileID: 1685001999311133967, guid: 91db8a5a715ad0843ad37eec0e40b59f, type: 3}
       propertyPath: player_object
       value: 

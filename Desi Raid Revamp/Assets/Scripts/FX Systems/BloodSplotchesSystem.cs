@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.Pool;
 public class BloodSplotchesSystem : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class BloodSplotchesSystem : MonoBehaviour
     [Header("Blood Decal Variation")]
     [SerializeField] private float GroundBloodOffsetY;
     [SerializeField] private Vector2 ScaleRandomizer;
-    private readonly List<ParticleCollisionEvent> collisionEvent=new();
+    private readonly List<ParticleCollisionEvent> collisionEvent = new();
 
     private void Awake()
     {
@@ -27,7 +27,6 @@ public class BloodSplotchesSystem : MonoBehaviour
 
     private GameObject Create_Decal()
     {
-        //Debug.Log($"Creating Decal Pool");
         GameObject blood_decal = Instantiate(BloodDecal);
         blood_decal.SetActive(false);
 
@@ -42,32 +41,28 @@ public class BloodSplotchesSystem : MonoBehaviour
     private void OnParticleCollision(GameObject other)
     {
         Vector3 spawnPos;
+        Quaternion spawn_rotation;
         int eventNumber = Particle.GetCollisionEvents(other, collisionEvent);
         for (int i = 0; i < eventNumber; i++)
         {
             ParticleCollisionEvent collision = collisionEvent[i];
-            
+            GameObject blood = /*decal_pool.Get();*/Instantiate(BloodDecal);
+
             if (other.CompareTag("Untagged"))
             {
                 spawnPos = new Vector3(collision.intersection.x, GroundBloodOffsetY, collision.intersection.z);
-                var spawn_rotation = new Vector3(90f, Random.Range(0, 360), 0f);
-                GameObject blood = decal_pool.Get();//Instantiate(BloodDecal, spawnPos, Quaternion.Euler(90f, Random.Range(0, 360), 0f));
-                blood.transform.SetPositionAndRotation(spawnPos, Quaternion.Euler(spawn_rotation));
-                float Randomscale = Random.Range(ScaleRandomizer.x, ScaleRandomizer.y);
-                blood.transform.localScale = new Vector3(3f * Randomscale, 3f * Randomscale, 1f);
+                spawn_rotation = Quaternion.Euler(90f, Random.Range(0, 360), 0f);
             }
             else
             {
-                float angleY=(Mathf.Atan2(collision.normal.x,collision.normal.z)*Mathf.Rad2Deg )+180;
+                float angleY = (Mathf.Atan2(collision.normal.x, collision.normal.z) * Mathf.Rad2Deg) + 180;
                 spawnPos = collision.intersection;
-
-                Quaternion spawn_rotation = Quaternion.Euler(0f, angleY, 0f);
-
-                GameObject blood = decal_pool.Get();//Instantiate(BloodDecal, spawnPos, rotation);
-                blood.transform.SetPositionAndRotation(spawnPos, spawn_rotation);
-                float Randomscale = Random.Range(ScaleRandomizer.x, ScaleRandomizer.y);
-                blood.transform.localScale = new Vector3(3f * Randomscale, 3f * Randomscale, 1f);
+                spawn_rotation = Quaternion.Euler(0f, angleY, 0f);
             }
+
+            blood.transform.SetPositionAndRotation(spawnPos, spawn_rotation);
+            float Randomscale = Random.Range(ScaleRandomizer.x, ScaleRandomizer.y);
+            blood.transform.localScale = new Vector3(3f * Randomscale, 3f * Randomscale, 1f);
         }
     }
 
