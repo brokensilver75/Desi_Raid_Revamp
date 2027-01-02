@@ -19,6 +19,8 @@ MonoBehaviour:
   fire_rate: 0.25
   burst_rate: 0
   burst_amt: 0
-  equip_position: {x: 0, y: 1.45, z: 0.547}
+  effective_range: 0
+  equip_position: {x: 0.0225, y: 0.3628, z: 0.0067}
+  equip_rotation: {x: 288.64, y: 108.81, z: 350.68}
   bullet_ammo_type: {fileID: 11400000, guid: 7e1ec1f6f5d4ed445804b39576d13185, type: 2}
   gun_ammo_type: 1

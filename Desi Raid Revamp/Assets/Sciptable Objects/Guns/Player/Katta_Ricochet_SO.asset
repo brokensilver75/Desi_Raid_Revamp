@@ -12,13 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfe1fe670b1be33408dfd996ef5e2f7a, type: 3}
   m_Name: Katta_Ricochet_SO
   m_EditorClassIdentifier: Assembly-CSharp::Gun_SO
-  gun_name: Katta
+  gun_name: Katta Ricochet
   gun_model_prefab: {fileID: 919132149155446097, guid: 041997b8fd0b3fd4e8c9ea75affdca91, type: 3}
   mag_size: 12
   fire_mode: 3
   fire_rate: 0
   burst_rate: 0
   burst_amt: 0
-  equip_position: {x: 0, y: 1.45, z: 0.547}
+  effective_range: 0
+  equip_position: {x: 0.0367, y: 0.3422, z: 0.0053}
+  equip_rotation: {x: 288.64, y: 108.81, z: 350.68}
   bullet_ammo_type: {fileID: 11400000, guid: 56abdda9c85682d4bb923335c60d993a, type: 2}
   gun_ammo_type: 0

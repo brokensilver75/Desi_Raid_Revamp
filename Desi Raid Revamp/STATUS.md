@@ -58,7 +58,7 @@ Use this checklist to pick **one small, complete task** per work session:
 - [x] **Polish Enemy Combat AI:** fixed double assignment in `Attack_State.cs`, applied `Enemy_AI_Stats_SO.move_speed` to `NavMeshAgent.speed` in `Follow_State.Enter_State()`, added `"Enemy"` tag infinite ammo in `Gun.Shoot()`, and added `Empty_State` (`Enemy_AI_State_ID.OVER`) on `GAME_OVER`.
 - [x] **Wire `GameState.GAME_OVER` handling in Player & Enemy AI:** `Player_Controller_Combat` and `Enemy_AI_State_Manager` now subscribe/unsubscribe cleanly to `GameStateManager.On_Game_State_Changed`.
 - [x] **Fix 2 quick regressions:** `Player_Unit.Die()` now calls `GameStateManager.ChangeGameState(GameState.GAME_OVER)` directly (removing the static event leak), and `Enemy_Unit.Show_Blood()` now uses `if (!TryGetComponent(out unit_collider))`.
-- [ ] **Gym Feature 1 — Gun Placement in Player's Hands:** position/orient equipped guns cleanly on the player's hand/weapon socket (`Gun_SO.equip_position` / hand transform).
+- [x] **Gym Feature 1 — Gun Placement in Player's Hands:** positioned & oriented all player guns under `Weapon_Socket` (`mixamorig:RightHand`) with tuned `Gun_SO.equip_position` / `equip_rotation` (`Katta_Regular_SO`, `Katta_Ricochet_SO`, `Katta_AP_SO`, `AK74_Regular_SO`).
 - [ ] **Gym Feature 2 — Bullet Path `LineRenderer`:** visualize bullet trajectory from the gun (including ricochet bounces & AP penetration paths).
 - [ ] **Gym Feature 3 — Construct `GameScene_Gym`:** build dedicated showcase stations for each mechanic (standard, ricochet, AP, AI states, pickups, blood FX).
 - [ ] **Move mouse aiming raycast to `Update()`** with cached `Camera` and a ground `Plane` fallback.
