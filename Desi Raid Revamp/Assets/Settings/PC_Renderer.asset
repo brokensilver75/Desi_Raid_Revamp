@@ -67,7 +67,7 @@ MonoBehaviour:
     overrideStencilState: 0
     stencilReference: 1
     stencilCompareFunction: 3
-    passOperation: 2
+    passOperation: 0
     failOperation: 0
     zFailOperation: 0
   m_ShadowTransparentReceive: 0
@@ -138,7 +138,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalRendererFeature
   m_Active: 1
   m_Settings:
-    technique: 1
+    technique: 2
     maxDrawDistance: 1000
     decalLayers: 1
     dBufferSettings:
