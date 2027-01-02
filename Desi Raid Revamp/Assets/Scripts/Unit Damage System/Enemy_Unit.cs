@@ -35,7 +35,7 @@ public class Enemy_Unit : Unit
 
         if (unit_collider == null)
         {
-            if (TryGetComponent(out unit_collider))
+            if (!TryGetComponent(out unit_collider))
             {
                 Debug.LogWarning("[Training Dummy] CapsuleCollider component not found on the GameObject.");
                 return;                
