@@ -14,6 +14,7 @@ public class Gun_SO : ScriptableObject
     public float effective_range;
 
     public Vector3 equip_position;
+    public Vector3 equip_rotation;
 
     public Bullet_SO bullet_ammo_type;
     public Ammo_Type gun_ammo_type;

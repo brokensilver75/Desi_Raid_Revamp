@@ -6,6 +6,7 @@ public class Gun_Selector : MonoBehaviour
     [SerializeField] Gun[] gun_prefabs; //Temporary array to hold the player's guns, will be replaced with a more robust system later
     [SerializeField] private Equipment_Slots current_slot = Equipment_Slots.NONE;
     [SerializeField] private List<Gun> equipped_guns = new List<Gun>();
+    [SerializeField] public Transform weapon_socket;
 
     public void Init()
     {
@@ -65,15 +66,21 @@ public class Gun_Selector : MonoBehaviour
 
     private void Equip_Gun(int slot_index)
     {
+        Transform target_parent = weapon_socket != null ? weapon_socket : transform;
+
         for (int i = 0; i < equipped_guns.Count; i++)
         {
+            Gun gun = equipped_guns[i];
             GameObject gun_object = equipped_guns[i].gameObject;
+            gun_object.transform.SetParent(parent: target_parent, worldPositionStays: false);
+
 
             if (i == slot_index)
             {
+                Gun_SO config = gun.Get_Gun_Config();
+                gun_object.transform.localPosition = config.equip_position;
+                gun_object.transform.localRotation = Quaternion.Euler(config.equip_rotation);
                 gun_object.SetActive(true);
-                gun_object.transform.localPosition = gun_object.GetComponent<Gun>().Get_Gun_Config().equip_position;
-                gun_object.transform.localRotation = Quaternion.identity;
             }
 
             else
@@ -81,7 +88,6 @@ public class Gun_Selector : MonoBehaviour
                 gun_object.SetActive(false);
             }
 
-            gun_object.transform.SetParent(transform);
         }        
 
         current_slot = (Equipment_Slots)slot_index;
